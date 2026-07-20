@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  app:
+    build: ./app
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://scamapp:${DB_PASSWORD}@db:5432/scamapp
+      - SECRET_KEY=${SECRET_KEY}
+    depends_on:
+      - db
+    volumes:
+      - ./app:/code
+      - evidence_data:/code/evidence
+    expose:
+      - "8000"
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=scamapp
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=scamapp
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
+  evidence_data:

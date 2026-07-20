@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Articles</h2>
+<ul>
+{% for item in articles %}
+  <li>{{ item }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

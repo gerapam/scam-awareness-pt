@@ -1,0 +1,17 @@
+name: Deploy to Raspberry Pi (staging)
+
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Rebuild and restart containers
+        run: |
+          docker compose down
+          docker compose up -d --build

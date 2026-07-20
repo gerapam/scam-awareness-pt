@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Scam Awareness Portugal{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">Início</a>
+            <a href="/articles/">Artigos</a>
+            <a href="/reports/">Relatos</a>
+            <a href="/alerts/">Alertas Oficiais</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>Este site reporta e alerta sobre golpes. Nomes de empresas mencionados
+        em artigos referem-se a entidades cuja identidade foi usada de forma
+        fraudulenta por terceiros desconhecidos, salvo indicação em contrário.</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Replace with your real domain once live.
+# For local Pi testing, use :80 to serve on the local network without a domain.
+
+:80 {
+    reverse_proxy app:8000
+}
+
+# Production example (uncomment and edit when deploying to Hetzner):
+# scamalert.pt {
+#     reverse_proxy app:8000
+# }

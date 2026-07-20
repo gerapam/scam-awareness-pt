@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+asyncpg
+jinja2
+python-multipart
+fastapi-users[sqlalchemy]
+sqladmin
+apscheduler
+httpx
+python-dotenv
